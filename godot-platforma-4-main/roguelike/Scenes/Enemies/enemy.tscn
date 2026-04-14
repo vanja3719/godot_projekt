@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dfix0rs1o6ep8"]
+
+[ext_resource type="Script" uid="uid://dnon7afc7ye34" path="res://Scripts/enemy.gd" id="1_jcvw6"]
+[ext_resource type="Texture2D" uid="uid://dj67j1veyogdi" path="res://Sprites/Creatures.png" id="2_x1rqp"]
+[ext_resource type="AudioStream" uid="uid://b2kcx51cbnnt7" path="res://Audio/EnemyDamaged.wav" id="3_x1rqp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cyadu"]
+size = Vector2(12, 12)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=722933007]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_jcvw6")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1644924948]
+texture = ExtResource("2_x1rqp")
+region_enabled = true
+region_rect = Rect2(120.99872, 10.048199, 8.986908, 9.929974)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1182771421]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_cyadu")
+
+[node name="DamageSound" type="AudioStreamPlayer2D" parent="." unique_id=835649700]
+stream = ExtResource("3_x1rqp")
